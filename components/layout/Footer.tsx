@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { CurrentYear } from "@/components/interactive/CurrentYear";
 import { Icon } from "@/components/ui/Icon";
-import { LINKS } from "@/lib/links";
+import { INSTAGRAM_URL, LINKS } from "@/lib/links";
 import { SHOW } from "@/lib/sections";
 
 const COLUMNS = [
@@ -17,17 +17,13 @@ const COLUMNS = [
     title: "Bantuan",
     links: [
       { href: LINKS.demo, label: "Request demo" },
-      { href: "#", label: "FAQ" },
-      { href: "#", label: "Kontak" },
+      ...(SHOW.faq ? [{ href: "#", label: "FAQ" }] : []),
+      ...(SHOW.contact ? [{ href: "#", label: "Kontak" }] : []),
     ],
   },
   {
     title: "Sosial",
-    links: [
-      { href: "#", label: "Instagram" },
-      { href: "#", label: "TikTok" },
-      { href: "#", label: "LinkedIn" },
-    ],
+    links: [{ href: INSTAGRAM_URL, label: "Instagram" }],
   },
 ];
 
@@ -58,6 +54,7 @@ export function Footer() {
                   <li key={l.label}>
                     <a
                       href={l.href}
+                      {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
                       className="font-serif text-[21px] leading-[1.05] opacity-85 transition-[opacity,color] duration-200 ease-[ease] hover:text-purple hover:opacity-100"
                     >
                       {l.label}
@@ -70,10 +67,12 @@ export function Footer() {
         </div>
         <div className={`mt-16 flex flex-wrap items-center justify-between gap-4 pt-5 text-[12px] font-medium ${divider}`}>
           <span className="opacity-70">© <CurrentYear /> GateNEST</span>
-          <nav aria-label="Legal" className="flex gap-6 opacity-70 mq-560:order-last mq-560:w-full">
-            <a href="#">Kebijakan privasi</a>
-            <a href="#">Syarat &amp; ketentuan</a>
-          </nav>
+          {SHOW.legal && (
+            <nav aria-label="Legal" className="flex gap-6 opacity-70 mq-560:order-last mq-560:w-full">
+              <a href="#">Kebijakan privasi</a>
+              <a href="#">Syarat &amp; ketentuan</a>
+            </nav>
+          )}
           <a
             className="grid h-[34px] w-[34px] place-items-center bg-[rgba(242,242,242,0.16)] text-white hover:bg-blue"
             href="#top"

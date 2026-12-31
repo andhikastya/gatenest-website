@@ -28,9 +28,6 @@ export function Hero() {
           <Button cta="signup">Buat event gratis</Button>
           <Button variant="paper" cta="demo">Request demo</Button>
         </div>
-        <p className="micro" data-intro style={d(470)}>
-          Gratis untuk event kampus <span className="dot" /> Siap dalam 5 menit
-        </p>
       </div>
 
       <div className="hero__stage">

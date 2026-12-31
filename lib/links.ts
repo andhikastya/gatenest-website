@@ -6,3 +6,5 @@ export const LINKS: Record<CtaKind, string> = {
   demo: "#", // TODO: URL form request demo
   events: "#", // TODO: URL halaman semua event
 };
+
+export const INSTAGRAM_URL = "https://www.instagram.com/gatenest.id";

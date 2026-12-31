@@ -44,15 +44,6 @@
   max-width: 32ch;
 }
 .center .lead { margin-inline: auto; }
-.micro {                                                                  /* Caption 13 */
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--color-muted);
-  display: inline-flex;
-  gap: 10px;
-  align-items: center;
-}
-.micro .dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; display: inline-block; }
 
 /* ---------- Button (komponen "Button", 4 varian) ---------- */
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -184,7 +175,6 @@ a:focus-visible .roll > span, button:focus-visible .roll > span { transform: tra
 .hero__title .line { display: block; }
 .hero__lead { margin: 12px auto 28px; max-width: 30em; }
 .hero .btn-row { justify-content: center; }
-.hero .micro { margin-top: 16px; }
 
 .hero__stage { position: relative; margin-top: clamp(48px, 4.4vw, 64px); }
 .stage { position: relative; height: 700px; max-width: 1040px; margin-inline: auto; }
