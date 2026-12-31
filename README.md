@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GateNEST — Homepage (Next.js + Tailwind)
 
-## Getting Started
-
-First, run the development server:
+Port dari halaman statis `Gatenest/index.html` ke Next.js (App Router) + Tailwind CSS v4.
+Tampilan dijaga identik dengan versi HTML (diverifikasi dengan pixel diff di 1440/1080/960/720/390 px).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Struktur
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+app/
+  layout.tsx            font (next/font), metadata, skrip penanda .js
+  page.tsx              susunan section
+  globals.css           token @theme, custom variant breakpoint, import layer
+  styles/base.css       reset asli (pengganti preflight Tailwind)
+  styles/components.css aturan yang bergantung pada cascade/state global
+components/
+  layout/               Intro (portal gerbang), Header + menu mobile, Footer
+  sections/             Hero, HowItWorks, EventTypes, Features, MoreFeatures, Events, Proof, ClosingCta
+  interactive/          client component: HoverCard, Float (parallax), LiveQr, CountUp, ToggleGroup, ...
+  ui/                   Button, Icon/IconSprite, Qr, StickerRing
+lib/                    links CTA, saklar show/hide section, generator QR dekoratif, hook scroll
+public/                 logo, foto hero, foto event
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Catatan styling
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Preflight Tailwind tidak dipakai.** Reset asli ada di `styles/base.css`, jadi default elemen sama persis.
+- **Breakpoint:** pakai `mq-1360:`, `mq-1080:`, `mq-960:`, `mq-720:`, `mq-560:` (`max-width` inklusif,
+  sama seperti CSS asli). Jangan pakai `max-md:` dkk. karena memakai `<`, jadi beda 1px di batasnya.
+- **`hover:`** di-override tanpa `@media (hover: hover)`, mengikuti CSS asli.
+- Elemen yang berdiri sendiri ditulis dengan utility. Yang bergantung pada state global (`.js`,
+  `.intro-done`, `.is-in`), nth-child, sticky, atau pseudo-element yang rumit ada di `components.css`.
+- URL tujuan CTA diatur di `lib/links.ts`.
