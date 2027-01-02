@@ -20,7 +20,7 @@ export function StickerRing({ id, text, tone = "purple" }: StickerRingProps) {
           </textPath>
         </text>
       </svg>
-      <Icon name="star" viewBox="0 0 24 24" className="star" />
+      <Icon name="shining-fill" className="star" />
     </div>
   );
 }

@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { Button, CtaLink, Roll } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { prefersReducedMotion } from "@/lib/use-scroll-frame";
 
 /** Samakan dengan durasi transisi .drawer di components.css. */
@@ -12,10 +14,11 @@ type MobileMenuProps = {
   open: boolean;
   onClose: () => void;
   items: { href: string; label: string }[];
+  pathname: string;
 };
 
 /** Menu mobile: panel yang masuk dari kanan. <dialog> mengurus fokus, tombol Esc, dan mengunci halaman di belakangnya. */
-export function MobileMenu({ open, onClose, items }: MobileMenuProps) {
+export function MobileMenu({ open, onClose, items, pathname }: MobileMenuProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -55,17 +58,16 @@ export function MobileMenu({ open, onClose, items }: MobileMenuProps) {
     >
       <div className="drawer__panel">
         <button className="drawer__close" type="button" aria-label="Tutup menu" onClick={onClose}>
-          <i />
-          <i />
+          <Icon name="close-line" size={28} />
         </button>
 
-        <a className="drawer__logo" href="#top" aria-label="GateNEST — kembali ke atas">
+        <Link className="drawer__logo" href="/#top" aria-label="GateNEST — ke beranda">
           <Image src="/logo-gatenest-primary.svg" alt="GateNEST" width={76} height={54} />
-        </a>
+        </Link>
 
         <nav className="drawer__nav" aria-label="Navigasi mobile">
           {items.map((n) => (
-            <a key={n.href} href={n.href}>{n.label}</a>
+            <Link key={n.href} href={n.href} aria-current={n.href === pathname ? "page" : undefined}>{n.label}</Link>
           ))}
           <CtaLink cta="demo" className="drawer__link">
             <Roll cta="demo" text="Request demo" />

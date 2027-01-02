@@ -2,20 +2,29 @@ import type { CSSProperties, ReactNode } from "react";
 import { LiveQr } from "@/components/interactive/LiveQr";
 import { ToggleGroup } from "@/components/interactive/ToggleGroup";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 
-const chipSm = (on: boolean) =>
-  `inline-flex items-center gap-1.5 rounded-[99px] border-[1.5px] bg-white px-[11px] py-[7px] text-[12px] font-semibold ${
-    on ? "border-ink before:text-[11px] before:content-['✓']" : "border-line"
-  }`;
+function Chip({ on, children }: { on?: boolean; children: string }) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-[99px] border-[1.5px] border-solid bg-white px-[11px] py-[7px] text-[12px] font-semibold ${
+        on ? "border-ink" : "border-line"
+      }`}
+    >
+      {on && <Icon name="check-line" size={15} />}
+      {children}
+    </span>
+  );
+}
 
 function BlastMock() {
   return (
     <div className="mock">
       <div className="mk-head"><span>Pesan baru</span><span className="mk-badge">248 peserta</span></div>
       <div className="flex flex-wrap gap-1.5">
-        <span className={chipSm(true)}>WhatsApp</span>
-        <span className={chipSm(true)}>Email</span>
-        <span className={chipSm(false)}>Hanya yang belum hadir</span>
+        <Chip on>WhatsApp</Chip>
+        <Chip on>Email</Chip>
+        <Chip>Hanya yang belum hadir</Chip>
       </div>
       <div className="rounded-xl border-[1.5px] border-line bg-white p-3 text-[13px] leading-[1.45]">
         Halo <code className="font-bold text-blue [font-family:inherit]">{"{nama}"}</code>! Venue Tech Talk pindah ke{" "}

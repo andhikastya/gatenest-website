@@ -1,5 +1,6 @@
 import { BuilderMock } from "@/components/interactive/BuilderMock";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { Qr } from "@/components/ui/Qr";
 
 const bubble = "max-w-[82%] rounded-xl px-[11px] py-[9px] text-[12px] leading-[1.4]";
@@ -41,7 +42,7 @@ function ScanMock() {
         <i className="scan-line" />
       </div>
       <div className="flex items-center justify-between rounded-[10px] bg-green px-3 py-2.5 text-[13px] font-bold">
-        <span>✓ Check-in berhasil</span>
+        <span className="inline-flex items-center gap-1"><Icon name="check-line" size={18} />Check-in berhasil</span>
         <small className="text-[11px] font-medium">517 / 642 hadir</small>
       </div>
     </div>

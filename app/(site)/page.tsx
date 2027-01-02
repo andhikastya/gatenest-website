@@ -1,8 +1,5 @@
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
 import { Intro } from "@/components/layout/Intro";
 import { RevealObserver } from "@/components/interactive/RevealObserver";
-import { IconSprite } from "@/components/ui/Icon";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Events } from "@/components/sections/Events";
 import { EventTypes } from "@/components/sections/EventTypes";
@@ -17,9 +14,7 @@ export default function Home() {
   return (
     <>
       <Intro />
-      <IconSprite />
-      <Header />
-      <main id="top">
+      <main>
         <Hero />
         <HowItWorks />
         <EventTypes />
@@ -29,7 +24,6 @@ export default function Home() {
         {SHOW.proof && <Proof />}
         <ClosingCta />
       </main>
-      <Footer />
       <RevealObserver />
     </>
   );

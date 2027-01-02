@@ -1,0 +1,67 @@
+/* =========================================================
+   Halaman /faq — desain "GateNEST — FAQ (Hi-fi)"
+   Accordion-nya ada di halaman.css karena dipakai juga di /harga
+   ========================================================= */
+.faq-hero { padding-block: clamp(124px, 12.2vw, 176px) 56px; }
+
+/* ---------- Kolom cari ---------- */
+.faq-search {
+  display: flex; align-items: center; gap: 12px; width: 100%; max-width: 680px; height: 69px;
+  padding: 0 22px 0 24px; border: 1.5px solid var(--color-line); border-radius: 99px;
+  background: var(--color-paper); box-shadow: 0 10px 24px rgba(13, 26, 45, 0.14);
+}
+.faq-search:focus-within { border-color: var(--color-blue); outline: 1.5px solid var(--color-blue); outline-offset: 0; }
+.faq-search > svg { flex: none; }
+.faq-search input {
+  flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; appearance: none;
+  font: 500 17px/21px var(--f-body); letter-spacing: 0; color: var(--color-ink);
+}
+.faq-search input::placeholder { color: var(--color-muted); opacity: 1; }
+.faq-search input::-webkit-search-cancel-button { display: none; }
+.faq-search kbd, .faq-search__clear {
+  flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--color-bg); color: var(--color-muted); font: 700 13px/1 var(--f-body);
+}
+.faq-search__clear { position: relative; }
+.faq-search__clear::after { content: ""; position: absolute; inset: -9px; } /* area tap 44px */
+.faq-search__clear:hover { background: var(--color-ink); color: #fff; }
+@media (hover: none) { .faq-search kbd { display: none; } } /* tidak ada keyboard */
+
+/* ---------- Tab kategori ---------- */
+.faq-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.faq-tabs button {
+  height: 41px; padding: 0 20px; border: 1px solid var(--color-line); border-radius: 99px; background: var(--color-paper);
+  font-size: 14px; font-weight: 600; line-height: 17px; letter-spacing: 0; white-space: nowrap;
+  transition: background 0.25s var(--ease-brand), color 0.25s var(--ease-brand), border-color 0.25s var(--ease-brand);
+}
+.faq-tabs button:hover { border-color: var(--color-ink); }
+.faq-tabs button[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: #fff; }
+
+/* ---------- Daftar + kartu bantuan ---------- */
+.faq-body { display: grid; gap: 48px; max-width: 900px; padding-block: 40px 140px; }
+.faq-body__title, .help-card__title { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: 0; }
+.faq-body__title { font-size: 36px; line-height: 56px; }
+.faq--spaced { display: grid; gap: 20px; border-top: 0; }
+
+.help-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 159px; padding: 36px 40px; border-radius: 28px; background: var(--color-ink); color: #fff;
+}
+.help-card__title { font-size: 32px; line-height: 50px; }
+
+@media (max-width: 960px) {
+  .help-card__title { line-height: 1.1; } /* judulnya jadi dua baris */
+}
+@media (max-width: 720px) {
+  .faq-hero { padding-bottom: 32px; }
+  .faq-hero .h-xl { font-size: clamp(2.1rem, 11.5vw, 4rem); }
+  .faq-search { height: 60px; padding-inline: 20px; }
+  .faq-body { padding-block: 24px 96px; }
+  .faq-body__title { font-size: clamp(24px, 7.4vw, 36px); line-height: 1.5; }
+  .faq--spaced { gap: 0; }
+  .help-card { display: grid; gap: 24px; padding: 32px 24px; }
+  .help-card__title { font-size: clamp(24px, 7.4vw, 32px); }
+}
+@media (max-width: 360px) {
+  .faq-tabs button { padding-inline: 15px; }
+}

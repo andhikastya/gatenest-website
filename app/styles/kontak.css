@@ -1,0 +1,128 @@
+/* =========================================================
+   Halaman /kontak — desain "GateNEST — Kontak (Hi-fi)"
+   ========================================================= */
+.contact-hero {
+  display: flex; flex-direction: column; align-items: center; gap: 28px;
+  padding-block: clamp(124px, 12.2vw, 176px) 100px; text-align: center;
+}
+.contact-hero h1 { max-width: 1000px; }
+
+/* ---------- Kartu kanal ---------- */
+.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 380px)); justify-content: center; align-items: start; gap: 28px; width: 100%; padding-block: 51px; text-align: left; }
+.channel {
+  display: grid; justify-items: start; align-content: start; gap: 18px; min-height: 291px; padding: 30px 28px; border-radius: 26px;
+  box-shadow: 0 0 0 5px #fff, 0 10px 24px 5px rgba(13, 26, 45, 0.14); letter-spacing: 0; transition: rotate 0.45s var(--ease-brand);
+}
+.channel:hover { rotate: 0deg; }
+.channel--wa { rotate: 2deg; background: var(--color-green); color: #fff; }
+.channel--email { rotate: -1.5deg; background: var(--color-yellow); }
+.channel--partner { rotate: 1.5deg; background: var(--color-purple-soft); }
+.channel__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-ink); }
+.channel--wa .channel__icon { background: #fff; color: var(--color-green); }
+.channel--email .channel__icon { color: var(--color-yellow); }
+.channel--partner .channel__icon { color: var(--color-purple-soft); }
+.channel h2 { font-family: var(--f-display); font-size: 30px; font-weight: 400; line-height: 0.95; text-transform: uppercase; }
+.channel p { font-size: 16px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.channel__link {
+  position: relative; display: inline-flex; align-items: center; gap: 4px; height: 41px; padding-inline: 18px; border-radius: 99px;
+  background: var(--color-ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 17px; letter-spacing: 0; white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.channel__link .roll { height: 20px; line-height: 20px; } /* huruf kecil: ruang untuk ekor "g" */
+.channel__link::after { content: ""; position: absolute; inset: -2px 0; } /* area tap 45px */
+.channel__link:hover { background: var(--color-blue); }
+.channel--wa .channel__link { background: #fff; color: var(--color-ink); }
+.channel--wa .channel__link:hover { background: var(--color-ink); color: #fff; }
+
+.contact-hours {
+  display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border: 1px solid var(--color-line); border-radius: 24px;
+  background: var(--color-paper); font-size: 14px; font-weight: 600; line-height: 17px; letter-spacing: 0;
+}
+.contact-hours::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
+
+/* ---------- Form ---------- */
+.contact-body { padding-block: 140px; background: var(--color-paper); }
+.contact-body__grid { display: grid; grid-template-columns: minmax(0, 620fr) minmax(0, 560fr); align-items: start; gap: 40px; max-width: 1220px; letter-spacing: 0; }
+.contact-form { display: grid; justify-items: start; gap: 18px; padding: 40px; border-radius: 28px; background: var(--color-bg); }
+.contact-form h2 { font-size: 39px; font-weight: 400; line-height: 0.92; letter-spacing: -0.02em; }
+.contact-form h2 em { letter-spacing: -0.02em; }
+.contact-form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+.contact-form label { display: grid; gap: 8px; width: 100%; font-size: 13px; font-weight: 600; line-height: 16px; }
+.contact-form :is(input, select, textarea) {
+  width: 100%; height: 54px; margin: 0; padding: 14px 16px; border: 1.5px solid var(--color-line); border-radius: 12px; outline: 0;
+  background: var(--color-paper); appearance: none; font: 500 15px/1.5 var(--f-body); letter-spacing: 0; color: var(--color-ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.contact-form :is(input, select, textarea):hover { border-color: var(--color-muted); }
+.contact-form :is(input, textarea):user-invalid { border-color: var(--color-red); }
+.contact-form :is(input, select, textarea):focus { border-color: var(--color-blue); box-shadow: 0 0 0 0.5px var(--color-blue); }
+.contact-form ::placeholder { color: var(--color-muted); opacity: 1; }
+.contact-form textarea { display: block; height: 120px; min-height: 120px; resize: vertical; }
+
+.contact-form__select { position: relative; display: block; }
+.contact-form__select svg { position: absolute; top: 17px; right: 14px; color: var(--color-muted); pointer-events: none; }
+.contact-form select { padding-right: 44px; cursor: pointer; }
+/* Daftar topik bergaya desain di browser yang mendukung; yang lain memakai daftar bawaan perangkat */
+@supports (appearance: base-select) {
+  .contact-form select, .contact-form ::picker(select) { appearance: base-select; }
+  .contact-form select { align-items: center; }
+  .contact-form select::picker-icon { display: none; }
+  .contact-form ::picker(select) {
+    box-sizing: border-box; width: anchor-size(width); margin-block: 6px; padding: 6px; border: 1px solid var(--color-line); border-radius: 12px;
+    background: var(--color-paper); box-shadow: 0 10px 24px rgba(13, 26, 45, 0.14); position-area: block-end span-inline-start;
+    position-try: normal flip-block; /* ke bawah dulu; ke atas hanya kalau tidak muat */
+  }
+  .contact-form select:open { border-color: var(--color-blue); box-shadow: 0 0 0 0.5px var(--color-blue); }
+  .contact-form option { min-height: 37px; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 500; line-height: 17px; cursor: pointer; }
+  .contact-form option + option { margin-top: 2px; }
+  .contact-form option::checkmark { display: none; }
+  .contact-form option:is(:hover, :focus-visible) { outline: 0; background: var(--color-bg); }
+  .contact-form option:checked { background: color-mix(in srgb, var(--color-blue) 8%, transparent); font-weight: 700; color: var(--color-blue); }
+}
+
+.contact-form .btn:disabled { opacity: 0.6; cursor: progress; }
+.contact-form__status { width: 100%; }
+.contact-form__status:empty { display: none; }
+.contact-form__status p {
+  display: flex; gap: 10px; padding: 12px 16px 12px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; line-height: 1.4;
+  background: color-mix(in srgb, var(--color-green) 12%, transparent); color: color-mix(in srgb, var(--color-green) 62%, var(--color-ink));
+}
+.contact-form__status p[data-tone="error"] { background: color-mix(in srgb, var(--color-red) 12%, transparent); color: color-mix(in srgb, var(--color-red) 70%, var(--color-ink)); }
+.contact-form__status svg { flex: none; margin-top: 1px; }
+.contact-form__status :is(a, button) { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+
+/* ---------- Peta + alamat ---------- */
+.office { display: grid; gap: 20px; }
+.office__map { display: block; width: 100%; height: 440px; border: 0; border-radius: 28px; background: var(--color-bg); }
+.office__card { display: grid; justify-items: start; gap: 8px; padding: 24px 26px; border-radius: 22px; background: var(--color-bg); }
+.office__card h2 { font-size: 12px; font-weight: 600; line-height: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+.office__card address { font-size: 17px; font-style: normal; font-weight: 600; line-height: 1.45; }
+.office__card a { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 700; line-height: 17px; color: var(--color-blue); }
+.office__card a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1080px) {
+  .channels { gap: 20px; }
+  .channel { padding-inline: 22px; }
+  .channel h2 { font-size: 26px; }
+}
+@media (max-width: 960px) {
+  .channels { grid-template-columns: minmax(0, 480px); padding-block: 24px; }
+  .channel { min-height: 0; padding-inline: 28px; }
+  .contact-body { padding-block: 96px; }
+  .contact-body__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .contact-hero { gap: 24px; padding-bottom: 72px; }
+  .contact-hero .h-xl { font-size: clamp(2.1rem, 11.5vw, 4rem); }
+  .contact-body { padding-block: 72px; }
+  .contact-form { padding: 32px 20px; border-radius: 24px; }
+  .contact-form .btn { width: 100%; }
+  .contact-form :is(input, select, textarea) { font-size: 16px; } /* di bawah 16px, iOS memperbesar layar saat diketuk */
+  .contact-form textarea { height: 148px; }
+  .office__map { height: 320px; border-radius: 24px; }
+  .office__card { padding: 22px 20px; }
+}
+@media (max-width: 560px) {
+  .contact-form__row { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .contact-hours { gap: 8px; padding-inline: 12px 14px; font-size: 13px; text-wrap: balance; }
+}

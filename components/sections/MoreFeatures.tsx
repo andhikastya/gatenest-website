@@ -39,8 +39,9 @@ function CertificateMock() {
         <p className="text-[11px] text-muted">Diberikan kepada</p>
         <strong className="font-serif text-[38px] font-normal leading-none">Nadia Putri</strong>
         <p className="text-[11px] text-muted">atas partisipasinya di Tech Talk 2026</p>
-        <span className="absolute right-[-9px] top-[-23px] grid h-[66px] w-[66px] rotate-12 place-items-center rounded-[50%] bg-purple font-display text-[11px] font-black uppercase leading-[0.92]">
-          Sah<br />✓
+        <span className="absolute right-[-9px] top-[-23px] grid h-[66px] w-[66px] rotate-12 place-content-center justify-items-center rounded-[50%] bg-purple font-display text-[11px] font-black uppercase leading-[0.92]">
+          Sah
+          <Icon name="check-line" size={20} />
         </span>
       </div>
       <div className="flex items-center justify-between text-[14px] font-bold">
@@ -148,7 +149,7 @@ function Cover({ card, no, copy }: { card: Card; no: number; copy: boolean }) {
           <h3 className="display">{title}</h3>
           <p>{text}</p>
           <a className="link-arrow" href={link.href} tabIndex={copy ? -1 : undefined}>
-            {link.label} <Icon name="arrow" size={14} />
+            {link.label} <Icon name="arrow-right-line" size={18} />
           </a>
         </div>
       </div>

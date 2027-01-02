@@ -68,7 +68,7 @@ export function Hero() {
           <Float variant="check" delay="900ms" speed={0.04}>
             <div className="inline-flex items-center gap-2.5 bg-yellow py-3 pl-3 pr-4 text-[14px] font-semibold shadow-card">
               <b className="grid h-7 w-7 place-items-center rounded-[50%] bg-green text-white">
-                <Icon name="check" size={14} />
+                <Icon name="check-line" size={20} />
               </b>
               Check-in berhasil{" "}
               <small className="bg-ink px-1.5 py-1 text-[10px] font-semibold uppercase text-white">Offline</small>
@@ -86,14 +86,13 @@ function PhoneMockup() {
       <div className="absolute left-1/2 top-[18px] z-3 h-6 w-[88px] -translate-x-1/2 rounded-xl bg-ink" />
       <div className="relative h-full w-full overflow-hidden rounded-[37px] bg-paper text-left mq-720:rounded-[33px]">
         <span className="absolute left-3.5 top-[50px] z-2 inline-flex items-center gap-1.5 rounded-[99px] bg-[rgba(255,255,255,0.92)] py-1.5 pl-2.5 pr-3 text-[11px] font-semibold text-ink mq-720:top-[42px]">
-          <Icon name="link" size={12} />
+          <Icon name="link" size={14} />
           gatenest/techtalk26
         </span>
         <div className="relative flex h-[270px] items-end overflow-hidden bg-blue p-[18px] text-white mq-720:h-[210px]">
           <i className="absolute left-[150px] top-10 h-[170px] w-[170px] rounded-[50%] bg-yellow mq-720:left-[120px] mq-720:top-[30px] mq-720:h-[140px] mq-720:w-[140px]" />
           <Icon
-            name="star"
-            viewBox="0 0 24 24"
+            name="shining-fill"
             className="absolute left-[196px] top-[100px] z-1 w-[46px] text-purple mq-720:left-[160px] mq-720:top-20"
           />
           <span className="relative z-1 font-display text-[55px] font-black uppercase leading-[0.92] tracking-[-0.02em] mq-720:text-[44px]">
@@ -104,8 +103,8 @@ function PhoneMockup() {
           <p className="text-[11px] font-bold uppercase text-blue">HIMA Informatika</p>
           <p className="text-[19px] font-bold leading-[1.2] tracking-[-0.02em]">Tech Talk 2026: AI buat Mahasiswa</p>
           <ul className="grid gap-2 text-[12px] font-medium text-muted">
-            <li className="flex items-center gap-2"><Icon name="cal" size={14} />Sab, 12 Des · 13.00 WIB</li>
-            <li className="flex items-center gap-2"><Icon name="pin" size={14} />Aula Barat, Bandung</li>
+            <li className="flex items-center gap-2"><Icon name="calendar-line" size={16} />Sab, 12 Des · 13.00 WIB</li>
+            <li className="flex items-center gap-2"><Icon name="map-pin-line" size={16} />Aula Barat, Bandung</li>
           </ul>
           <div className="flex items-center gap-2 text-[12px] font-semibold">
             <span className="avatars"><i>N</i><i>R</i><i>A</i></span>248 orang ikut

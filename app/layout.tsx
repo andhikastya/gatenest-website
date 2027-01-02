@@ -8,7 +8,7 @@ const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
 });
 
-// Font display revisi Figma; sementara hanya dipakai section .more & .events
+// Font display revisi Figma; dipakai halaman selain beranda dan section .banner, .more, .events di beranda
 const bowlby = Bowlby_One({
   variable: "--font-bowlby",
   weight: "400",
@@ -44,12 +44,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="id"
+      data-scroll-behavior="smooth"
       className={`${schibsted.variable} ${bowlby.variable} ${instrument.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Tandai JS aktif sebelum paint: state awal animasi intro & reveal bergantung pada .js */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Tandai JS aktif sebelum paint: state awal animasi intro & reveal bergantung pada .js.
+            Intro gerbang hanya untuk kunjungan yang mulai dari beranda. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(c){c.add('js');if(location.pathname!=='/')c.add('intro-done','intro-skip')})(document.documentElement.classList)",
+          }}
+        />
       </head>
       <body>{children}</body>
     </html>

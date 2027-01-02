@@ -11,6 +11,11 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./styles/base.css" layer(base);
 @import "./styles/components.css" layer(components);
+@import "./styles/halaman.css" layer(components);
+@import "./styles/harga.css" layer(components);
+@import "./styles/faq.css" layer(components);
+@import "./styles/legal.css" layer(components);
+@import "./styles/kontak.css" layer(components);
 
 /* Nama kelas komponen yang kebetulan sama dengan utility bawaan Tailwind:
    jangan dibuatkan utility, biar aturan di components.css yang berlaku. */

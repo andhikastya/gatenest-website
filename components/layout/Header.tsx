@@ -1,20 +1,27 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { CtaLink, Roll } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { LINKS } from "@/lib/links";
 import { SHOW } from "@/lib/sections";
 import { useScrollFrame } from "@/lib/use-scroll-frame";
 
 const NAV = [
-  { href: "#cara-kerja", label: "Cara kerja" },
-  { href: "#fitur", label: "Fitur" },
-  ...(SHOW.events ? [{ href: "#event", label: "Jelajahi event" }] : []),
+  { href: "/#cara-kerja", label: "Cara kerja" },
+  { href: "/#fitur", label: "Fitur" },
+  ...(SHOW.events ? [{ href: "/#event", label: "Jelajahi event" }] : []),
+  { href: "/harga", label: "Harga" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/kontak", label: "Kontak" },
 ];
 
 export function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [onDark, setOnDark] = useState(false);
 
@@ -31,16 +38,16 @@ export function Header() {
   return (
     <>
       <header className={`header${onDark ? " is-dark" : ""}`} id="header">
-        <a className="logo" href="#top" aria-label="GateNEST — kembali ke atas">
+        <Link className="logo" href="/#top" aria-label="GateNEST — ke beranda">
           <Image className="logo__primary" src="/logo-gatenest-primary.svg" alt="GateNEST" width={76} height={54} loading="eager" />
           <Image className="logo__white" src="/logo-gatenest-white.svg" alt="" width={77} height={54} loading="eager" />
-        </a>
+        </Link>
 
         <nav className="nav" aria-label="Navigasi utama">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href}>
+            <Link key={n.href} href={n.href} aria-current={n.href === pathname ? "page" : undefined}>
               {n.label}
-            </a>
+            </Link>
           ))}
           <a href={LINKS.demo}>Request demo</a>
         </nav>
@@ -59,12 +66,11 @@ export function Header() {
           aria-label="Buka menu"
           onClick={() => setOpen(true)}
         >
-          <i />
-          <i />
+          <Icon name="menu-line" size={24} />
         </button>
       </header>
 
-      <MobileMenu open={open} onClose={() => setOpen(false)} items={NAV} />
+      <MobileMenu open={open} onClose={() => setOpen(false)} items={NAV} pathname={pathname} />
     </>
   );
 }

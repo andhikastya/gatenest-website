@@ -1,0 +1,95 @@
+/* =========================================================
+   Halaman /privasi & /syarat — desain "GateNEST — Privasi & Syarat (Hi-fi)"
+   ========================================================= */
+.legal { max-width: 1180px; padding-block: clamp(116px, 11.7vw, 168px) 140px; }
+
+/* ---------- Judul ---------- */
+.legal__head { display: grid; justify-items: start; gap: 18px; padding-bottom: 48px; border-bottom: 1px solid var(--color-line); }
+.legal__switch {
+  display: flex; gap: 4px; padding: 5px; border: 1px solid var(--color-line); border-radius: 99px; background: var(--color-paper);
+  font-size: 14px; font-weight: 600; line-height: 17px; letter-spacing: 0; white-space: nowrap;
+}
+.legal__switch a { padding: 10px 20px; border-radius: 99px; color: var(--color-muted); transition: color 0.2s; }
+.legal__switch a:hover { color: var(--color-ink); }
+.legal__switch a[aria-current] { background: var(--color-ink); color: #fff; }
+.legal__title, .page .legal__title em { letter-spacing: 0; }
+.legal__title { line-height: 0.9; }
+.legal__title em { white-space: nowrap; }
+.legal__updated { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; line-height: 17px; letter-spacing: 0; color: var(--color-muted); }
+.legal__updated::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-green); }
+
+/* ---------- Daftar isi ---------- */
+.legal__body { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 80px; align-items: start; padding-top: 48px; letter-spacing: 0; }
+.legal__toc { position: sticky; top: 104px; max-height: calc(100vh - 128px); overflow-y: auto; padding: 20px 16px; border-radius: 22px; background: var(--color-paper); }
+.legal__toc h2 { margin-bottom: 4px; font-size: 12px; font-weight: 600; line-height: 15px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+.legal__toc button { display: none; }
+.legal__toc ol { display: grid; gap: 4px; }
+.legal__toc a {
+  display: flex; gap: 10px; padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 500; line-height: 18px;
+  transition: background 0.2s, color 0.2s;
+}
+.legal__toc a span { flex: none; min-width: 18px; font-size: 13px; font-weight: 700; color: var(--color-muted); transition: color 0.2s; }
+.legal__toc a:hover { color: var(--color-blue); }
+.legal__toc a[aria-current] { background: color-mix(in srgb, var(--color-blue) 8%, transparent); font-weight: 700; }
+.legal__toc a[aria-current], .legal__toc a[aria-current] span { color: var(--color-blue); }
+
+/* ---------- Isi bernomor ---------- */
+.legal__content { display: grid; gap: 44px; }
+.legal__intro { font-size: 19px; font-weight: 500; line-height: 1.6; }
+.legal__content section { display: grid; gap: 14px; scroll-margin-top: 14px; } /* ditambah scroll-padding-top 96px di <html> */
+.legal__content section h2, .legal__contact h2 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; }
+.legal__content section h2 { display: flex; align-items: center; gap: 14px; min-height: 44px; font-size: 28px; line-height: 34px; }
+.legal__content section h2 span {
+  flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+  background: var(--color-ink); color: #fff; font-size: 18px; line-height: 28px; transition: background 0.25s var(--ease-brand);
+}
+.legal__content section[data-active] h2 span { background: var(--color-blue); }
+.legal__content section p { font-size: 17px; line-height: 1.65; color: var(--color-muted); }
+.legal__content li a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.legal__content li b { font-weight: 700; }
+.legal__content ul { display: grid; gap: 10px; padding: 20px 22px; border-radius: 16px; background: var(--color-paper); font-size: 16px; font-weight: 500; line-height: 1.5; }
+.legal__content li { display: flex; gap: 12px; }
+.legal__content li::before { content: ""; flex: none; width: 7px; height: 7px; margin-top: 9px; border-radius: 50%; background: var(--color-blue); }
+
+.legal__contact { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 24px 28px; border-radius: 22px; background: var(--color-yellow); }
+.legal__contact h2 { font-size: 24px; line-height: 38px; }
+.legal__contact p { margin-top: 4px; font-family: var(--f-serif); font-size: 26px; line-height: 34px; overflow-wrap: anywhere; }
+.legal__btn {
+  flex: none; display: inline-flex; align-items: center; gap: 4px; height: 45px; padding: 0 20px; border-radius: 12px;
+  background: var(--color-ink); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0; transition: background 0.2s;
+}
+.legal__btn:hover { background: var(--color-blue); }
+
+@media (max-width: 1080px) {
+  .legal__body { grid-template-columns: 280px minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 960px) {
+  .legal__body { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .legal__toc { position: static; max-height: none; padding-block: 8px; }
+  /* daftar isi panjang dilipat dulu; tanpa JavaScript tetap terbuka */
+  .js .legal__toc h2 { display: none; }
+  .js .legal__toc button {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; height: 44px; padding-inline: 12px;
+    font-size: 15px; font-weight: 600; letter-spacing: 0;
+  }
+  .js .legal__toc:not(.is-open) ol { display: none; }
+  .legal__toc.is-open { padding-bottom: 16px; }
+}
+@media (max-width: 720px) {
+  .legal { padding-bottom: 96px; }
+  .legal__head { padding-bottom: 32px; }
+  .legal__title { font-size: clamp(2.4rem, 12.4vw, 4.4rem); }
+  .legal__body { gap: 32px; padding-top: 32px; }
+  .legal__intro { font-size: 17px; }
+  .legal__content section p { font-size: 16px; }
+  .legal__content ul { font-size: 15px; }
+  .legal__content li::before { margin-top: 8px; }
+  .legal__content section h2 { align-items: flex-start; min-height: 0; font-size: clamp(20px, 5.9vw, 28px); line-height: 1.2; }
+  .legal__content section h2 span { width: 32px; height: 32px; margin-top: -2px; font-size: 16px; }
+  .legal__contact { display: grid; justify-items: start; padding: 24px; }
+  .legal__contact h2 { font-size: clamp(20px, 5.9vw, 24px); line-height: 1.2; }
+}
+@media (max-width: 360px) {
+  .legal__switch a { padding-inline: 11px; }
+  .legal__switch { font-size: 13px; }
+}

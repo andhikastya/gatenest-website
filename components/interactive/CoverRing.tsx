@@ -149,7 +149,7 @@ export function CoverRing({ items, labels }: CoverRingProps) {
 
       <div className="cover-nav">
         <button type="button" className="cover-nav__btn cover-nav__btn--prev" aria-label="Kartu sebelumnya" onClick={() => move(-1)}>
-          <Icon name="arrow" size={16} />
+          <Icon name="arrow-right-line" size={20} />
         </button>
         <div className="cover-nav__dots">
           {labels.map((label, i) => (
@@ -164,7 +164,7 @@ export function CoverRing({ items, labels }: CoverRingProps) {
           ))}
         </div>
         <button type="button" className="cover-nav__btn" aria-label="Kartu berikutnya" onClick={() => move(1)}>
-          <Icon name="arrow" size={16} />
+          <Icon name="arrow-right-line" size={20} />
         </button>
       </div>
     </div>

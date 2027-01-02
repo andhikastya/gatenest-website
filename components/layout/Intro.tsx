@@ -29,7 +29,8 @@ export function Intro() {
     };
 
     const h = hole.current;
-    if (!h || prefersReducedMotion() || typeof h.animate !== "function") {
+    const skip = root.classList.contains("intro-skip"); // datang dari halaman lain
+    if (!h || skip || prefersReducedMotion() || typeof h.animate !== "function") {
       reveal();
       remove();
       return;

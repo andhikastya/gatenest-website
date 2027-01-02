@@ -5,7 +5,7 @@
 export const SHOW = {
   events: false, // 06 · "Event seru di sekitarmu." + link "Jelajahi event"
   proof: false, // 07 · "Panitia udah buktiin." (angka + testimoni)
-  faq: false, // Footer · link "FAQ" (href masih "#")
-  contact: false, // Footer · link "Kontak" (href masih "#")
-  legal: false, // Footer · "Kebijakan privasi" + "Syarat & ketentuan" (href masih "#")
+  faq: false, // Footer · link "FAQ" ke halaman /faq (di header sudah tampil)
+  contact: true, // Footer, kolom Bantuan · "Kontak" (/kontak)
+  legal: true, // Footer, kolom Bantuan · "Kebijakan privasi" (/privasi) + "Syarat & ketentuan" (/syarat)
 };

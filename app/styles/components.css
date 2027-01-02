@@ -111,14 +111,14 @@ a:focus-visible .roll > span, button:focus-visible .roll > span { transform: tra
 
 .nav {
   position: absolute; left: 50%; translate: -50% 0;
-  display: flex; gap: 4px; background: var(--color-paper); padding: 4px;
+  display: flex; gap: 4px; width: max-content; background: var(--color-paper); padding: 4px;
 }
 .nav a {
   padding: 11px 13px;
   font-size: 12px; font-weight: 600; text-transform: uppercase;
   transition: color 0.2s;
 }
-.nav a:hover { color: var(--color-blue); }
+.nav a:hover, .nav a[aria-current] { color: var(--color-blue); }
 
 .header__cta {
   display: inline-flex; align-items: center; gap: 8px;
@@ -130,9 +130,8 @@ a:focus-visible .roll > span, button:focus-visible .roll > span { transform: tra
 .menu-btn {
   display: none;
   width: 44px; height: 44px; background: var(--color-paper);
-  flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  align-items: center; justify-content: center;
 }
-.menu-btn i { width: 18px; height: 2px; background: var(--color-ink); }
 .menu-open { overflow: hidden; }
 
 /* menu mobile: panel dari kanan (<dialog> selebar layar, latarnya jadi peredup) */
@@ -153,15 +152,13 @@ a:focus-visible .roll > span, button:focus-visible .roll > span { transform: tra
 .drawer.is-open .drawer__panel { translate: 0 0; }
 .drawer__close {
   position: absolute; top: 12px; right: 10px; width: 44px; height: 44px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  display: grid; place-items: center;
 }
-.drawer__close i { width: 20px; height: 2px; background: var(--color-ink); }
-.drawer__close i:first-child { transform: translateY(1px) rotate(45deg); }
-.drawer__close i:last-child { transform: translateY(-1px) rotate(-45deg); }
 .drawer__logo { align-self: center; margin-bottom: 36px; }
 .drawer__logo img { height: 64px; width: auto; }
 .drawer__nav { display: grid; justify-items: start; }
 .drawer__nav > * { width: 100%; padding: 12px 0; font-size: 17px; font-weight: 500; line-height: 24px; text-align: left; }
+.drawer__nav a[aria-current] { color: var(--color-blue); }
 .drawer__nav .roll { height: 24px; line-height: 24px; text-align: left; }
 .drawer__cta { margin-top: auto; padding-top: 32px; }
 .drawer__cta .btn { width: 100%; }
@@ -585,7 +582,7 @@ a:focus-visible .roll > span, button:focus-visible .roll > span { transform: tra
   position: absolute; left: 50%; top: 50%; translate: -50% -50%;
   width: clamp(104px, 10vw, 148px); height: auto; opacity: 0;
 }
-html:not(.js) .intro { display: none; }
+html:not(.js) .intro, .intro-skip .intro { display: none; }
 
 /* state awal (sebelum intro selesai) */
 .js .header { opacity: 0; translate: 0 -16px; }

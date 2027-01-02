@@ -28,7 +28,7 @@ function Marquee({ chips, label, reverse }: { chips: Chip[]; label: string; reve
         >
           {chips.map((c) => (
             <li key={c.label} className={`chip-xl${c.mod ? ` ${c.mod}` : ""}`}>
-              {c.star && <Icon name="star" className="chip-star" />}
+              {c.star && <Icon name="shining-fill" className="chip-star" />}
               {c.label}
             </li>
           ))}
